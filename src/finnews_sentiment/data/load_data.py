@@ -3,11 +3,8 @@ import pandas as pd
 
 def load_dataset(load_path: str) -> pd.DataFrame:
     try:
-        df = pd.read_csv(
-            load_path
-            )
-        
+        df = pd.read_csv(load_path)
         return df
 
     except FileNotFoundError:
-        raise FileNotFoundError("File not found. Please check the load_path")
+        raise FileNotFoundError("File not found. Please check the path")

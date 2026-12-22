@@ -1,4 +1,3 @@
-import pandas as pd
 from src.finnews_sentiment.data.load_data import load_dataset
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
