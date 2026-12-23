@@ -3,7 +3,12 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 
 
-df = load_dataset('data/raw/all-data.csv')
+df = load_dataset(
+    'data/raw/all-data.csv',
+    encoding='latin-1',
+    header=None,
+    names=['sentiment', 'text']
+    )
 
 
 print(df.shape)

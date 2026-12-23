@@ -1,5 +1,5 @@
 import pandas as pd
-from src.finnews_sentiment.data import load_data
+from src.finnews_sentiment.data.load_data import load_dataset
 
 
 def clean_text(text: str) -> str | None:
@@ -35,7 +35,12 @@ def preprocess_dataset(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 def main():
-    df = load_data.load_dataset('data/raw/all-data.csv')
+    df = load_dataset(
+        'data/raw/all-data.csv',
+        encoding='latin-1',
+        header=None,
+        names=['sentiment', 'text']
+        )
     print(df.shape)
     print(df['sentiment'].value_counts(normalize=True) * 100)
 
